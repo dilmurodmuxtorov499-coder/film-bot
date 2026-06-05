@@ -1,5 +1,8 @@
-import telebot  # Kichik harf bilan bo'lishi shart!
+import telebot
 from telebot import types
+import http.server
+import socketserver
+import threading
 
 BOT_TOKEN = "8914411188:AAFrTADPJ6crU9KencqVukILTmAEnVLmo1k"
 CHANNEL_ID = -1003724494886
@@ -8,10 +11,20 @@ ADMIN_ID = 7930389127
 
 bot = telebot.TeleBot(BOT_TOKEN)
 
-# Bu yerda kino ID'sini to'liq yozing, uchta nuqtasiz!
 movies_db = {
-    "101": ["Qasoskorlar filmi", "BAACAgIAAxkBAAM1"] 
+    "101": ["Qasoskorlar filmi", "BAACAgIAAxkBAAM1"]
 }
+
+# Render o'chib qolmasligi uchun soxta Web Server qismi
+def run_web_server():
+    PORT = 8000
+    Handler = http.server.SimpleHTTPRequestHandler
+    with socketserver.TCPServer(("", PORT), Handler) as httpd:
+        print(f"Web server running on port {PORT}")
+        httpd.serve_forever()
+
+# Serverni alohida tarmoqda yurgizish
+threading.Thread(target=run_web_server, daemon=True).start()
 
 def check_subscription(user_id):
     try:
