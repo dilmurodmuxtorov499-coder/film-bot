@@ -1,4 +1,4 @@
-import telebot
+import telebot  # Kichik harf bilan bo'lishi shart!
 from telebot import types
 
 BOT_TOKEN = "8914411188:AAFrTADPJ6crU9KencqVukILTmAEnVLmo1k"
@@ -8,8 +8,9 @@ ADMIN_ID = 7930389127
 
 bot = telebot.TeleBot(BOT_TOKEN)
 
+# Bu yerda kino ID'sini to'liq yozing, uchta nuqtasiz!
 movies_db = {
-    "101": ["Qasoskorlar filmi", "BAACAgIAAxkBAAM1..."]
+    "101": ["Qasoskorlar filmi", "BAACAgIAAxkBAAM1"] 
 }
 
 def check_subscription(user_id):
