@@ -3,6 +3,7 @@ from telebot import types
 import http.server
 import socketserver
 import threading
+import os  # Render portini aniqlash uchun shart!
 
 BOT_TOKEN = "8914411188:AAFrTADPJ6crU9KencqVukILTmAEnVLmo1k"
 CHANNEL_ID = -1003724494886
@@ -15,15 +16,19 @@ movies_db = {
     "101": ["Qasoskorlar filmi", "BAACAgIAAxkBAAM1"]
 }
 
-# Render o'chib qolmasligi uchun soxta Web Server qismi
+# Render o'chib qolmasligi uchun haqiqiy moslashtirilgan Web Server qismi
 def run_web_server():
-    PORT = 8000
+    # Render o'zi bergan portni oladi, topilmasa 8000 qiladi
+    port = int(os.environ.get("PORT", 8000))
     Handler = http.server.SimpleHTTPRequestHandler
-    with socketserver.TCPServer(("", PORT), Handler) as httpd:
-        print(f"Web server running on port {PORT}")
+    
+    # Port band bo'lsa xato bermasligi uchun sozlama bilan ishga tushiramiz
+    socketserver.TCPServer.allow_reuse_address = True
+    with socketserver.TCPServer(("", port), Handler) as httpd:
+        print(f"Web server running on port {port}")
         httpd.serve_forever()
 
-# Serverni alohida tarmoqda yurgizish
+# Serverni orqa fonda alohida tarmoqda yurgizish
 threading.Thread(target=run_web_server, daemon=True).start()
 
 def check_subscription(user_id):
